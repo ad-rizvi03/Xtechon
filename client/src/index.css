@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App-wide styles */
+:root {
+	--brand-from: #6366f1; /* indigo-500 */
+	--brand-to: #ec4899;   /* pink-500 */
+}
+
+html, body, #root { height: 100%; }
+
+body {
+	/* Vibrant radial gradient background */
+	background:
+		radial-gradient(1200px 600px at 20% -10%, rgba(99,102,241,0.25), transparent 60%),
+		radial-gradient(1000px 500px at 100% 10%, rgba(236,72,153,0.25), transparent 60%),
+		radial-gradient(800px 400px at 0% 100%, rgba(34,197,94,0.18), transparent 60%),
+		#0b1020;
+	@apply text-gray-100;
+}
+
+/* Glassmorphism helper */
+.glass {
+	background: rgba(255, 255, 255, 0.08);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Pretty scrollbars */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: linear-gradient(135deg, var(--brand-from), var(--brand-to)); border-radius: 9999px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+.btn-gradient {
+	@apply text-white font-medium rounded-lg px-4 py-2 shadow-lg shadow-fuchsia-500/20 transition-transform duration-150 active:scale-95;
+	background: linear-gradient(90deg, var(--brand-from), var(--brand-to));
+}
+
+.btn-gradient:hover { filter: brightness(1.05); }
+
+.gradient-hero {
+	background:
+		radial-gradient(1000px 500px at 80% 10%, rgba(255,255,255,0.12), transparent 60%),
+		radial-gradient(900px 450px at 10% 90%, rgba(255,255,255,0.10), transparent 60%);
+}
+
+/* Floating label inputs */
+.float-group { position: relative; }
+.float-input {
+	@apply input-modern placeholder-transparent;
+	padding-top: 1.25rem;
+	padding-bottom: 0.75rem;
+}
+.float-label {
+	position: absolute;
+	left: 2.6rem;
+	top: 0.95rem;
+	font-size: 0.9rem;
+	color: rgba(255,255,255,0.7);
+	pointer-events: none;
+	transition: all 0.15s ease;
+}
+.float-input:focus + .float-label,
+.float-input:not(:placeholder-shown) + .float-label {
+	top: 0.35rem;
+	font-size: 0.75rem;
+	color: #f9a8d4;
+}
+
+/* Page entrance animation */
+.page-fade { animation: fadeUp 0.45s ease; }
+@keyframes fadeUp {
+	from { opacity: 0; transform: translateY(12px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide transition for auth mode switch */
+.slide-panel { animation: slideIn 0.32s ease; }
+@keyframes slideIn {
+	from { opacity: 0; transform: translateX(12px); }
+	to { opacity: 1; transform: translateX(0); }
+}
+
+.input-modern {
+	@apply w-full rounded-lg border border-white/10 bg-white/5 text-gray-100 placeholder-gray-400 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400/60 focus:border-transparent;
+}
+
+.card {
+	@apply glass rounded-xl p-5 shadow-xl shadow-indigo-500/10;
+}
+
+.badge {
+	@apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-white;
+	background: linear-gradient(90deg, #fb923c, #ef4444);
+}
+
+.price {
+	background: linear-gradient(90deg, #22c55e, #06b6d4);
+	-webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+a { @apply text-pink-400 hover:text-pink-300; }

@@ -1,0 +1,14 @@
+# Node
+node_modules/
+pnpm-lock.yaml
+npm-debug.log*
+
+# Env
+*.env
+
+# Build outputs
+dist/
+build/
+
+# Tickets
+server/tickets/*.pdf

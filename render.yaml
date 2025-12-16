@@ -1,0 +1,19 @@
+# Render deployment config for backend
+# Create a new Web Service on Render and connect your repo
+# Set environment variables in Render dashboard:
+# MONGO_URI=<your-mongodb-atlas-connection-string>
+# JWT_SECRET=<random-secret-key>
+
+services:
+  - type: web
+    name: xtechon-backend
+    runtime: node
+    buildCommand: cd server && npm install
+    startCommand: cd server && npm run seed && npm start
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 5000
